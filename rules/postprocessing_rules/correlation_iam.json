@@ -1,0 +1,42 @@
+[
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS IAM Backdoor Users Keys",
+    "lookFor": "AWS CloudTrail IAM User Creation",
+    "windowMinutes": 30,
+    "severity_adjustment": "critical",
+    "description": "Newly created IAM user followed by access key creation (CreateAccessKey) - classic persistence pattern after account compromise"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS Console GetSigninToken Potential Abuse",
+    "lookFor": "AWS User Login Profile Was Modified",
+    "windowMinutes": 30,
+    "severity_adjustment": "critical",
+    "description": "Login profile changed and then a console signin token requested for the same identity - likely account takeover via password reset"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS SecretsManager GetSecretValue",
+    "lookFor": "AWS IAM Backdoor Users Keys",
+    "windowMinutes": 60,
+    "severity_adjustment": "critical",
+    "description": "Backdoor access keys created and then used to read secrets - active credential theft chain"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS Identity Center Identity Provider Change",
+    "lookFor": "AWS SAML Provider Deletion Activity",
+    "windowMinutes": 60,
+    "severity_adjustment": "critical",
+    "description": "SAML provider deleted and Identity Center IdP modified - federation/SSO tampering for auth bypass"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS IAM S3Browser LoginProfile Creation",
+    "lookFor": "AWS IAM S3Browser User or AccessKey Creation",
+    "windowMinutes": 30,
+    "severity_adjustment": "critical",
+    "description": "S3Browser-style user/key creation followed by login profile creation - known mass-attacker tooling pattern"
+  }
+]

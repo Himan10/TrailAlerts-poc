@@ -1,0 +1,42 @@
+[
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS S3 Bucket Versioning Disable",
+    "lookFor": "Potential Bucket Enumeration on AWS",
+    "windowMinutes": 30,
+    "severity_adjustment": "high",
+    "description": "Bucket enumeration followed by versioning disable on a bucket - reconnaissance into ransomware/destructive prep"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "Restore Public AWS RDS Instance",
+    "lookFor": "AWS Snapshot Backup Exfiltration",
+    "windowMinutes": 60,
+    "severity_adjustment": "critical",
+    "description": "Snapshot shared/copied externally and a public RDS instance restored - data exfiltration via snapshot+restore"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "Modification or Deletion of an AWS RDS Cluster",
+    "lookFor": "AWS RDS Master Password Change",
+    "windowMinutes": 30,
+    "severity_adjustment": "high",
+    "description": "RDS master password rotated and then cluster modified/deleted - database takeover or destructive action by new credential holder"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS Key Pair Import Activity",
+    "lookFor": "AWS EC2 GetPasswordData API Call",
+    "windowMinutes": 30,
+    "severity_adjustment": "high",
+    "description": "Windows admin password retrieval followed by SSH key import - establishing persistent EC2 access"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS SecretsManager GetSecretValue",
+    "lookFor": "Potential Malicious Usage of CloudTrail System Manager",
+    "windowMinutes": 30,
+    "severity_adjustment": "high",
+    "description": "Suspicious SSM activity followed by SecretsManager access - lateral movement through SSM to read application secrets"
+  }
+]

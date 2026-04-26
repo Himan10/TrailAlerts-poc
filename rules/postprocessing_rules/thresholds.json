@@ -1,0 +1,90 @@
+[
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "AWS SSM GetParameter(s) with Decryption",
+    "thresholdCount": 20,
+    "windowMinutes": 5,
+    "severity_adjustment": "high",
+    "description": "Mass SSM Parameter Store reads with decryption by the same actor - likely bulk secret/parameter scraping"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "Potential Bucket Enumeration on AWS",
+    "thresholdCount": 5,
+    "windowMinutes": 10,
+    "severity_adjustment": "medium",
+    "description": "Repeated S3 bucket enumeration attempts in a short window - reconnaissance behaviour"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "AWS EC2 GetPasswordData API Call",
+    "thresholdCount": 5,
+    "windowMinutes": 10,
+    "severity_adjustment": "high",
+    "description": "Multiple GetPasswordData calls by same actor - bulk Windows admin password harvesting across instances"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "AWS Console GetSigninToken Potential Abuse",
+    "thresholdCount": 3,
+    "windowMinutes": 10,
+    "severity_adjustment": "high",
+    "description": "Repeated GetSigninToken calls - console session token abuse / token-based brute"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "Ingress/Egress Security Group Modification",
+    "thresholdCount": 10,
+    "windowMinutes": 5,
+    "severity_adjustment": "high",
+    "description": "High volume of security group ingress/egress changes in 5 minutes - mass exposure or automated misconfiguration push"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "New Network Route Added",
+    "thresholdCount": 5,
+    "windowMinutes": 10,
+    "severity_adjustment": "high",
+    "description": "Multiple route table changes in a short window - VPC routing manipulation"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "New Network ACL Entry Added",
+    "thresholdCount": 5,
+    "windowMinutes": 10,
+    "severity_adjustment": "medium",
+    "description": "Multiple NACL entries added in a short window - bulk network access manipulation"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "AWS S3 Bucket Versioning Disable",
+    "thresholdCount": 3,
+    "windowMinutes": 15,
+    "severity_adjustment": "high",
+    "description": "Versioning disabled on multiple buckets - pre-ransomware/destruction preparation across the estate"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "AWS CloudTrail IAM User Creation",
+    "thresholdCount": 3,
+    "windowMinutes": 10,
+    "severity_adjustment": "high",
+    "description": "Multiple IAM users created in a short window - bulk persistence setup, atypical for normal operations"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "AWS Snapshot Backup Exfiltration",
+    "thresholdCount": 3,
+    "windowMinutes": 15,
+    "severity_adjustment": "critical",
+    "description": "Multiple snapshots shared/copied to external accounts in a short window - active bulk exfiltration"
+  },
+  {
+    "type": "threshold",
+    "sigmaRuleTitle": "AWS Key Pair Import Activity",
+    "thresholdCount": 3,
+    "windowMinutes": 10,
+    "severity_adjustment": "high",
+    "description": "Multiple SSH key pair imports in a short window - establishing access on many instances at once"
+  }
+]
