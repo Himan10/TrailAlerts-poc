@@ -1,0 +1,58 @@
+[
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS IAM Backdoor Users Keys",
+    "lookFor": "AWS CloudTrail Important Change",
+    "windowMinutes": 60,
+    "severity_adjustment": "critical",
+    "description": "CloudTrail tampered/disabled shortly before backdoor access key creation - actor covered tracks before persistence"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS SecretsManager GetSecretValue",
+    "lookFor": "AWS CloudTrail PutEventSelectors with includeManagementEvents Disabled",
+    "windowMinutes": 60,
+    "severity_adjustment": "high",
+    "description": "Management events disabled in CloudTrail and then secrets accessed - exfiltration through a deliberately created logging gap"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "Ingress/Egress Security Group Modification",
+    "lookFor": "AWS Config Disabling Channel/Recorder",
+    "windowMinutes": 30,
+    "severity_adjustment": "high",
+    "description": "AWS Config recording disabled and then security group changed - configuration drift hidden from compliance/audit"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS S3 Data Management Tampering",
+    "lookFor": "AWS GuardDuty Important Change",
+    "windowMinutes": 60,
+    "severity_adjustment": "critical",
+    "description": "GuardDuty disabled/tampered prior to S3 data management tampering - classic exfil-with-cover-up sequence"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "New Network Route Added",
+    "lookFor": "AWS EC2 DeleteFlowLogs API Call",
+    "windowMinutes": 30,
+    "severity_adjustment": "high",
+    "description": "VPC flow logs deleted and a new route added - egress path created with network telemetry blinded"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS IAM Backdoor Users Keys",
+    "lookFor": "AWS SecurityHub Findings Evasion",
+    "windowMinutes": 60,
+    "severity_adjustment": "critical",
+    "description": "SecurityHub findings suppressed/dismissed before backdoor key creation - actively suppressing alerts before persistence"
+  },
+  {
+    "type": "correlation",
+    "sigmaRuleTitle": "AWS S3 Lifecycle Rule with Short Expiration on CloudTrail Bucket",
+    "lookFor": "AWS Route 53 Resolver Query Log Configuration Deletion",
+    "windowMinutes": 120,
+    "severity_adjustment": "high",
+    "description": "Resolver query logs deleted and short-expiry lifecycle rule placed on CloudTrail bucket - coordinated log destruction"
+  }
+]
